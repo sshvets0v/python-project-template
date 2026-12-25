@@ -2,11 +2,11 @@ from dotenv import load_dotenv
 from omegaconf.resolvers import oc
 
 from .helpers import ROOT_DIR
-from .hooks import ExperimentMetadataHook
+from .hooks import ExperimentMetadataHook, RunLoggingHook
 
 load_dotenv(ROOT_DIR / ".env")
 
-HOOKS = (ExperimentMetadataHook(),)
+HOOKS = (ExperimentMetadataHook(), RunLoggingHook())
 
 CONFIG_LOADER_ARGS = {
     "base_env": "base",

@@ -1,6 +1,10 @@
+import logging
+
 from sklearn.linear_model import ElasticNet
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MinMaxScaler, RobustScaler, StandardScaler
+
+logger = logging.getLogger(__name__)
 
 
 def create_scaler(name):
@@ -61,7 +65,9 @@ def train_model(
         max_iter=max_iter
     )
 
+    logger.info("Training ElasticNet with scaler=%s", scaler)
     model.fit(X_train, y_train)
+    logger.info("ElasticNet training completed")
 
     return model
 
